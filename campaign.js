@@ -3,8 +3,9 @@
 // ct = source_[ad]_[content]_page, e.g. ig_bio_lt (Instagram bio link, link tree) · ig_ad_sp · direct_sp.
 // No cookies, no storage, no third-party requests: it only rewrites link addresses.
 (function () {
-  var APP = "6819187251", PT = "119141594";
   var me = document.currentScript;
+  // data-app / data-play pick the game (default SALT PILGRIM); The Water Returned page passes its own ids.
+  var APP = (me && me.getAttribute("data-app")) || "6819187251", PT = "119141594";
   var page = (me && me.getAttribute("data-page")) || "web";
   var q = new URLSearchParams(location.search);
 
@@ -29,11 +30,12 @@
   var links = document.querySelectorAll('a[href*="id' + APP + '"]');
   for (var i = 0; i < links.length; i++) links[i].href = store;
 
-  var PLAY = "com.arcmagic.saltpilgrim";
+  var PLAY = (me && me.getAttribute("data-play")) || "com.arcmagic.saltpilgrim";
+  var playId = new RegExp("[?&]id=" + PLAY.replace(/\./g, "\\.") + "(&|$)");
   var ref = "utm_source=" + src + "&utm_medium=" + (ad ? "paid" : "web") + "&utm_campaign=" + ct;
   var play = "https://play.google.com/store/apps/details?id=" + PLAY + "&referrer=" + encodeURIComponent(ref);
   var all = document.querySelectorAll('a[href*="play.google.com/store/apps/details"]');
-  for (var k = 0; k < all.length; k++) if (/[?&]id=com\.arcmagic\.saltpilgrim(&|$)/.test(all[k].getAttribute("href"))) all[k].href = play;
+  for (var k = 0; k < all.length; k++) if (playId.test(all[k].getAttribute("href"))) all[k].href = play;
 
   // Link tree → game page: carry the source along so the game page's buttons keep it.
   if (src !== "direct") {

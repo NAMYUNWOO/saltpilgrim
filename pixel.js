@@ -1,4 +1,4 @@
-// Meta Pixel for the Salt Pilgrim page (2026-11-28) — lets Meta ads optimise for people who tap a store button,
+// Meta Pixel for the Salt Pilgrim and The Water Returned pages (2026-11-28) — lets Meta ads optimise for people who tap a store button,
 // not just for people who tap the ad.
 // Loads only for visitors who arrive from a Meta ad (utm_source ig/fb/meta + utm_medium paid — the ad's URL parameters).
 // Everyone else gets no Meta requests, same as before.
@@ -23,9 +23,11 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
-    var h = a.href, store = "";
+    var h = a.href, store = "", game = "SALT PILGRIM";
     if (/apps\.apple\.com\/.*id6819187251/.test(h)) store = "app_store";
     else if (/play\.google\.com\/store\/apps\/details\?id=com\.arcmagic\.saltpilgrim(&|$)/.test(h)) store = "google_play";
-    if (store) fbq("track", "InitiateCheckout", { content_name: "SALT PILGRIM", content_category: store });
+    else if (/apps\.apple\.com\/.*id6819164973/.test(h)) { store = "app_store"; game = "The Water Returned"; }
+    else if (/play\.google\.com\/store\/apps\/details\?id=com\.arcmagic\.saltpilgrim\.water(&|$)/.test(h)) { store = "google_play"; game = "The Water Returned"; }
+    if (store) fbq("track", "InitiateCheckout", { content_name: game, content_category: store });
   }, true);
 })();
