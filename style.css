@@ -164,3 +164,8 @@ video.hero-art.bleed, .bleed { width: min(960px, calc(100vw - 32px)); max-width:
 .sticky-store.soon { border-color: var(--dim); border-style: dashed; }
 .sticky-store.soon .sticky-go { background: none; color: var(--muted); border: 1px dashed var(--dim); }
 body.has-sticky main { padding-bottom: 112px; }
+
+/* half-price line on the Salt Pilgrim page — sale.js shows it by date */
+.sale { background: var(--water); color: var(--bg); margin: 0 0 16px; padding: 4px 12px; text-align: center; }
+.sale b { font-weight: normal; }
+.sale[hidden] { display: none; }
